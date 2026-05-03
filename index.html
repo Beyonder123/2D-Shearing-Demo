@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Shearing - Interactive Learning</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page">
+        <!-- Background Geometric Elements -->
+        <svg class="landing-geometry" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+            <!-- Animated geometric shapes inspired by shearing -->
+            <defs>
+                <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#90AEAD" stroke-width="0.5" opacity="0.1"/>
+                </pattern>
+            </defs>
+            
+            <!-- Grid background -->
+            <rect width="1000" height="1000" fill="url(#grid)" />
+            
+            <!-- Large sheared rectangles -->
+            <polygon points="100,200 400,150 420,550 120,600" fill="none" stroke="#E64833" stroke-width="3" opacity="0.3"/>
+            <polygon points="600,100 900,80 850,400 550,420" fill="none" stroke="#244855" stroke-width="3" opacity="0.2"/>
+            <polygon points="50,700 250,650 280,950 80,980" fill="none" stroke="#874F41" stroke-width="2" opacity="0.25"/>
+            
+            <!-- Geometric accent shapes -->
+            <circle cx="300" cy="300" r="80" fill="none" stroke="#90AEAD" stroke-width="2" opacity="0.15"/>
+            <circle cx="700" cy="700" r="100" fill="none" stroke="#E64833" stroke-width="2" opacity="0.1"/>
+        </svg>
+
+        <!-- Hero Content -->
+        <header class="landing-hero">
+            <div class="hero-content">
+                <h1 class="hero-title">2D Shearing</h1>
+                <p class="hero-subtitle">A Computer Graphics & Animation Interactive Learning Experience</p>
+                <p class="hero-description">Explore the mathematical foundations and visual transformations of 2D shearing in interactive, real-time demonstrations.</p>
+            </div>
+
+            <!-- Team Section -->
+            <section class="team-section">
+                <h2 class="team-title">Project Team</h2>
+                <div class="team-container">
+                    <div class="team-member">
+                        <p class="member-name">HRICHIK GHOSH</p>
+                        <p class="member-id">RA2411003011784</p>
+                    </div>
+                    <div class="team-member">
+                        <p class="member-name">SIDDHANT SHARMA</p>
+                        <p class="member-id">RA2411003011775</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Call-to-Action Button -->
+            <div class="cta-container">
+                <a href="learning.html" class="cta-button">Explore Project</a>
+            </div>
+        </header>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </div>
+
+    <script src="js/landing.js"></script>
+</body>
+</html>

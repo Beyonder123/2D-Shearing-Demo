@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Shearing - Interactive Learning</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div class="learning-page">
+        <!-- Header/Navigation -->
+        <header class="learning-header">
+            <div class="header-content">
+                <h1 class="header-title">2D Shearing</h1>
+                <nav class="header-nav">
+                    <a href="#what-is-shearing">What?</a>
+                    <a href="#matrices">Matrices</a>
+                    <a href="#interactive">Interactive</a>
+                    <a href="#how-it-works">How?</a>
+                    <a href="#footer">Footer</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="learning-main">
+
+            <!-- ========== SECTION 1: HERO ========== -->
+            <section class="section" style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="border: none; padding: 0; margin-bottom: 1rem;">Interactive 2D Shearing Explorer</h2>
+                <p style="font-size: 1.1rem; color: #90AEAD; max-width: 700px; margin: 0 auto;">
+                    Shearing is a fundamental transformation in computer graphics that skews shapes along an axis. 
+                    Use the interactive demonstrations below to understand how shear factors affect geometric forms.
+                </p>
+            </section>
+
+            <!-- ========== SECTION 2: WHAT IS SHEARING ========== -->
+            <section class="section" id="what-is-shearing">
+                <h2>What is Shearing?</h2>
+                
+                <div class="card">
+                    <h3>Understanding Shearing</h3>
+                    <p>
+                        <strong>Shearing</strong> is an affine transformation that skews a shape along one or more axes. 
+                        Imagine sliding a deck of cards along a table—the cards lean to the side but maintain their thickness. 
+                        That's the essence of shearing.
+                    </p>
+                    <p>
+                        Key properties of shearing:
+                    </p>
+                    <ul style="margin-left: 2rem; color: #244855;">
+                        <li><strong>Preserves Area:</strong> The area of the shape remains unchanged.</li>
+                        <li><strong>Affine Transformation:</strong> Parallel lines remain parallel after shearing.</li>
+                        <li><strong>Directional:</strong> Shearing can occur along the X-axis (horizontal) or Y-axis (vertical).</li>
+                        <li><strong>Reversible:</strong> You can undo a shear transformation with an inverse shear.</li>
+                    </ul>
+                </div>
+
+                <div class="demo-container" style="margin-top: 2rem;">
+                    <h3>Visual Example: Before & After</h3>
+                    <svg class="svg-canvas" id="intro-demo" viewBox="0 0 800 300"></svg>
+                    <p style="text-align: center; color: #90AEAD; font-size: 0.95rem; margin-top: 1rem;">
+                        Left: Original rectangle | Right: Rectangle after X-shear (shx = 0.5)
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 3: TRANSFORMATION MATRICES ========== -->
+            <section class="section" id="matrices">
+                <h2>Transformation Matrices</h2>
+                
+                <div class="card">
+                    <h3>Mathematical Foundation</h3>
+                    <p>
+                        Shearing transformations are expressed using homogeneous coordinate matrices in 2D graphics. 
+                        These 3×3 matrices enable efficient computation and composition of transformations.
+                    </p>
+                </div>
+
+                <div class="matrix-display">
+                    <strong>X-Shear Transformation (shearing along X-axis based on Y value):</strong><br/><br/>
+                    [1    sh_x   0] [x]   [x + sh_x·y]<br/>
+                    [0    1      0] [y] = [y]<br/>
+                    [0    0      1] [1]   [1]<br/><br/>
+                    where sh_x is the shear factor for X-axis
+                </div>
+
+                <div class="matrix-display">
+                    <strong>Y-Shear Transformation (shearing along Y-axis based on X value):</strong><br/><br/>
+                    [1    0      0] [x]   [x]<br/>
+                    [sh_y 1      0] [y] = [sh_y·x + y]<br/>
+                    [0    0      1] [1]   [1]<br/><br/>
+                    where sh_y is the shear factor for Y-axis
+                </div>
+
+                <div class="card" style="margin-top: 2rem;">
+                    <h3>Combined Transformation</h3>
+                    <p>
+                        You can combine X-shear and Y-shear by multiplying the matrices:
+                    </p>
+                    <div class="matrix-display">
+                        [1    sh_x   0]<br/>
+                        [sh_y 1      0]<br/>
+                        [0    0      1]
+                    </div>
+                    <p>
+                        This combined matrix applies both shear transformations simultaneously.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 4: X-SHEAR INTERACTIVE DEMO ========== -->
+            <section class="section" id="interactive">
+                <h2>Interactive X-Shear Demonstration</h2>
+                
+                <p style="color: #90AEAD; margin-bottom: 1.5rem;">
+                    Adjust the X-shear factor using the slider below to see how different shapes transform. 
+                    X-shearing skews shapes horizontally based on their Y-coordinate.
+                </p>
+
+                <div class="demo-container">
+                    <div class="demo-controls">
+                        <div class="control-group">
+                            <label class="control-label">X-Shear Factor (sh_x):</label>
+                            <input type="range" id="xShearSlider" min="-2" max="2" step="0.1" value="0">
+                            <div class="value-display" id="xShearValue">0.0</div>
+                        </div>
+                        <input type="number" id="xShearInput" min="-2" max="2" step="0.1" value="0" placeholder="Enter value">
+                    </div>
+
+                    <svg class="svg-canvas" id="xShearCanvas" viewBox="-300 -300 600 600"></svg>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                        <div style="text-align: center; font-size: 0.9rem; color: #90AEAD;">
+                            <strong>Rectangle</strong>
+                        </div>
+                        <div style="text-align: center; font-size: 0.9rem; color: #90AEAD;">
+                            <strong>Square</strong>
+                        </div>
+                        <div style="text-align: center; font-size: 0.9rem; color: #90AEAD;">
+                            <strong>Triangle</strong>
+                        </div>
+                        <div style="text-align: center; font-size: 0.9rem; color: #90AEAD;">
+                            <strong>Parallelogram</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 5: Y-SHEAR INTERACTIVE DEMO ========== -->
+            <section class="section">
+                <h2>Interactive Y-Shear Demonstration</h2>
+                
+                <p style="color: #90AEAD; margin-bottom: 1.5rem;">
+                    Adjust the Y-shear factor to see vertical shearing in action. 
+                    Y-shearing skews shapes vertically based on their X-coordinate.
+                </p>
+
+                <div class="demo-container">
+                    <div class="demo-controls">
+                        <div class="control-group">
+                            <label class="control-label">Y-Shear Factor (sh_y):</label>
+                            <input type="range" id="yShearSlider" min="-2" max="2" step="0.1" value="0">
+                            <div class="value-display" id="yShearValue">0.0</div>
+                        </div>
+                        <input type="number" id="yShearInput" min="-2" max="2" step="0.1" value="0" placeholder="Enter value">
+                    </div>
+
+                    <svg class="svg-canvas" id="yShearCanvas" viewBox="-300 -300 600 600"></svg>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 6: COMPARISON ========== -->
+            <section class="section">
+                <h2>Comparison: No Shear vs Positive vs Negative</h2>
+                
+                <p style="color: #90AEAD; margin-bottom: 2rem;">
+                    See how the same shape transforms under different shear conditions.
+                </p>
+
+                <div class="comparison-grid" id="comparisonGrid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- ========== SECTION 7: COMBINED SHEARING ========== -->
+            <section class="section">
+                <h2>Combined Shearing (X + Y)</h2>
+                
+                <p style="color: #90AEAD; margin-bottom: 1.5rem;">
+                    Apply both X and Y shearing simultaneously to see how transformations compose.
+                </p>
+
+                <div class="demo-container">
+                    <div class="demo-controls">
+                        <div class="control-group">
+                            <label class="control-label">X-Shear (sh_x):</label>
+                            <input type="range" id="combinedXShear" min="-1.5" max="1.5" step="0.1" value="0">
+                            <div class="value-display" id="combinedXValue">0.0</div>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">Y-Shear (sh_y):</label>
+                            <input type="range" id="combinedYShear" min="-1.5" max="1.5" step="0.1" value="0">
+                            <div class="value-display" id="combinedYValue">0.0</div>
+                        </div>
+                    </div>
+
+                    <svg class="svg-canvas" id="combinedCanvas" viewBox="-300 -300 600 600"></svg>
+
+                    <div class="matrix-display" id="combinedMatrix" style="margin-top: 1.5rem;">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 8: REAL-WORLD USE CASES ========== -->
+            <section class="section">
+                <h2>Real-World Use Cases</h2>
+                
+                <p style="color: #90AEAD; margin-bottom: 2rem;">
+                    Shearing transformations are essential in many applications across graphics, design, and visualization.
+                </p>
+
+                <div class="grid-2">
+                    <div class="use-case-card">
+                        <h4 class="use-case-title">📝 Text Italicization</h4>
+                        <p class="use-case-description">
+                            Italic text is created by applying an X-shear to upright letters, creating the characteristic slanted appearance.
+                        </p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <h4 class="use-case-title">🎬 Perspective & Skewing</h4>
+                        <p class="use-case-description">
+                            Shearing simulates perspective transformations in 2D graphics, making objects appear to recede or tilt in space.
+                        </p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <h4 class="use-case-title">✨ Animation & Motion</h4>
+                        <p class="use-case-description">
+                            Shearing creates dynamic movement effects in animations, making objects appear to lean or twist as they move.
+                        </p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <h4 class="use-case-title">🏛️ Architectural Drawings</h4>
+                        <p class="use-case-description">
+                            Isometric and oblique projections use shearing to represent 3D structures in 2D technical drawings.
+                        </p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <h4 class="use-case-title">🎨 Image Distortion</h4>
+                        <p class="use-case-description">
+                            Photo editing software uses shearing to create artistic effects and correct perspective distortions.
+                        </p>
+                    </div>
+
+                    <div class="use-case-card">
+                        <h4 class="use-case-title">📊 Data Visualization</h4>
+                        <p class="use-case-description">
+                            Shearing is used in parallel coordinates and other data visualization techniques to display multi-dimensional data.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 9: HOW IT WORKS (STEP-BY-STEP WITH ANIMATIONS) ========== -->
+            <section class="section" id="how-it-works">
+                <h2>How It Works: Step-by-Step Guide</h2>
+                
+                <p style="color: #90AEAD; margin-bottom: 2rem;">
+                    Follow this visual guide to understand the process of 2D shearing from start to finish.
+                </p>
+
+                <div class="step-container">
+                    <!-- Step 1 -->
+                    <div class="step-box">
+                        <div class="step-number">1</div>
+                        <h4 class="step-title">Original Shape</h4>
+                        <p>
+                            Start with a shape on a coordinate grid. Each vertex has (x, y) coordinates. 
+                            The shape is drawn on the Cartesian plane with X and Y axes clearly labeled.
+                        </p>
+                        <svg viewBox="-150 -150 300 300" style="width: 100%; height: 200px; background: rgba(255,255,255,0.3); border-radius: 8px; margin-top: 1rem;" id="step1-svg"></svg>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-box">
+                        <div class="step-number">2</div>
+                        <h4 class="step-title">Apply Shear Factor</h4>
+                        <p>
+                            Choose a shear factor (e.g., sh_x = 0.5). This value determines how much the shape will skew. 
+                            The shear formula is applied: <code>newX = x + sh_x × y</code>
+                        </p>
+                        <svg viewBox="-150 -150 300 300" style="width: 100%; height: 200px; background: rgba(255,255,255,0.3); border-radius: 8px; margin-top: 1rem;" id="step2-svg"></svg>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-box">
+                        <div class="step-number">3</div>
+                        <h4 class="step-title">Transform Vertices</h4>
+                        <p>
+                            Each vertex transforms according to the matrix. Watch as the vertices move to their new positions. 
+                            The transformation happens smoothly, frame by frame.
+                        </p>
+                        <svg viewBox="-150 -150 300 300" style="width: 100%; height: 200px; background: rgba(255,255,255,0.3); border-radius: 8px; margin-top: 1rem;" id="step3-svg"></svg>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-box">
+                        <div class="step-number">4</div>
+                        <h4 class="step-title">Final Result</h4>
+                        <p>
+                            The shape has been successfully transformed by shearing. 
+                            The area is preserved, and parallel lines remain parallel—key properties of shearing.
+                        </p>
+                        <svg viewBox="-150 -150 300 300" style="width: 100%; height: 200px; background: rgba(255,255,255,0.3); border-radius: 8px; margin-top: 1rem;" id="step4-svg"></svg>
+                    </div>
+                </div>
+
+                <div style="background: rgba(230, 72, 51, 0.1); padding: 2rem; border-radius: 8px; margin-top: 2rem; border-left: 4px solid #E64833;">
+                    <h4 style="color: #E64833; margin-bottom: 1rem;">Key Insight</h4>
+                    <p>
+                        The beauty of the shearing transformation is that it preserves the area and parallelism of shapes. 
+                        This makes it incredibly useful in computer graphics for creating realistic skewing and perspective effects 
+                        without distorting the fundamental geometry of objects.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 10: FORMULA REFERENCE ========== -->
+            <section class="section">
+                <h2>Formula Reference</h2>
+                
+                <button class="collapsible">
+                    <span>📐 Complete Mathematical Notation</span>
+                    <span class="collapsible-icon">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <div class="matrix-display">
+                        <strong>Standard 2D Shear Matrices:</strong><br/><br/>
+                        X-Shear:<br/>
+                        [1    sh_x   0]<br/>
+                        [0    1      0]<br/>
+                        [0    0      1]<br/><br/>
+                        
+                        Y-Shear:<br/>
+                        [1    0      0]<br/>
+                        [sh_y 1      0]<br/>
+                        [0    0      1]<br/><br/>
+                        
+                        Combined (X and Y):<br/>
+                        [1    sh_x   0]<br/>
+                        [sh_y 1      0]<br/>
+                        [0    0      1]<br/><br/>
+                        
+                        Point transformation:<br/>
+                        [x'] = [1    sh_x] [x]<br/>
+                        [y'] = [sh_y 1  ] [y]<br/><br/>
+                        
+                        Explicit formulas:<br/>
+                        x' = x + sh_x × y<br/>
+                        y' = sh_y × x + y
+                    </div>
+                </div>
+
+                <button class="collapsible" style="margin-top: 1rem;">
+                    <span>🔄 Inverse Transformations</span>
+                    <span class="collapsible-icon">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <div class="matrix-display">
+                        <strong>To undo a shearing transformation, use the inverse matrix:</strong><br/><br/>
+                        Inverse of X-Shear:<br/>
+                        [1    -sh_x  0]<br/>
+                        [0    1      0]<br/>
+                        [0    0      1]<br/><br/>
+                        
+                        Inverse of Y-Shear:<br/>
+                        [1    0      0]<br/>
+                        [-sh_y 1     0]<br/>
+                        [0    0      1]<br/><br/>
+                        
+                        Note: The determinant of shear matrices is always 1, 
+                        confirming that area is preserved.
+                    </div>
+                </div>
+
+                <button class="collapsible" style="margin-top: 1rem;">
+                    <span>💻 Code Examples</span>
+                    <span class="collapsible-icon">▼</span>
+                </button>
+                <div class="collapsible-content">
+                    <div class="matrix-display">
+                        <strong>JavaScript Implementation:</strong><br/><br/>
+                        function shearPoint(x, y, shearX, shearY) {<br/>
+                        &nbsp;&nbsp;return {<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;newX: x + shearX * y,<br/>
+                        &nbsp;&nbsp;&nbsp;&nbsp;newY: shearY * x + y<br/>
+                        &nbsp;&nbsp;};<br/>
+                        }<br/><br/>
+                        
+                        // Example: Apply X-shear of 0.5<br/>
+                        const result = shearPoint(10, 5, 0.5, 0);<br/>
+                        // result = { newX: 12.5, newY: 5 }<br/>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== SECTION 11: INTERACTIVE SANDBOX ========== -->
+            <section class="section">
+                <h2>Interactive Sandbox</h2>
+                
+                <p style="color: #90AEAD; margin-bottom: 1.5rem;">
+                    Experiment freely! Create your own transformations by selecting shapes and adjusting shear factors.
+                </p>
+
+                <div class="demo-container">
+                    <div class="demo-controls">
+                        <div class="control-group">
+                            <label class="control-label">Shape:</label>
+                            <select id="sandboxShape">
+                                <option value="rectangle">Rectangle</option>
+                                <option value="square">Square</option>
+                                <option value="triangle">Triangle</option>
+                                <option value="parallelogram">Parallelogram</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">X-Shear:</label>
+                            <input type="range" id="sandboxXShear" min="-1.5" max="1.5" step="0.1" value="0">
+                        </div>
+                        <div class="control-group">
+                            <label class="control-label">Y-Shear:</label>
+                            <input type="range" id="sandboxYShear" min="-1.5" max="1.5" step="0.1" value="0">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem;">
+                        <button id="sandboxReset">Reset</button>
+                        <button id="sandboxRandomize">Randomize</button>
+                    </div>
+
+                    <svg class="svg-canvas" id="sandboxCanvas" viewBox="-300 -300 600 600"></svg>
+
+                    <p style="text-align: center; color: #90AEAD; font-size: 0.9rem; margin-top: 1rem;">
+                        Have fun experimenting with different shapes and shear combinations!
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="learning-footer" id="footer">
+            <div class="footer-content">
+                <h2 class="footer-title">Key Takeaways</h2>
+                
+                <div class="footer-takeaways">
+                    <div class="takeaway">
+                        <div class="takeaway-title">Transformation Type</div>
+                        <p>Shearing is an affine transformation that skews shapes while preserving parallel lines and area.</p>
+                    </div>
+                    <div class="takeaway">
+                        <div class="takeaway-title">Mathematical Basis</div>
+                        <p>Shear transformations use 3×3 homogeneous matrices for efficient computation and composition.</p>
+                    </div>
+                    <div class="takeaway">
+                        <div class="takeaway-title">Practical Applications</div>
+                        <p>Shearing is used in graphics, animation, typography, and data visualization across industries.</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(230, 72, 51, 0.3);">
+                    <p style="margin-bottom: 1rem;">
+                        <strong>Project Team:</strong> HRICHIK GHOSH (RA2411003011784) & SIDDHANT SHARMA (RA2411003011775)
+                    </p>
+                    <a href="index.html" class="footer-link">← Back to Landing</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/graphics.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
